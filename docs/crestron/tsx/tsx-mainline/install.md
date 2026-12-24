@@ -5,11 +5,14 @@ This page shows the short path to install tsx-mainline on a TSW-760, TSW-1060 or
 ## Before you start
 
 - Read [Getting started](getting-started.md).
-- Use a Linux computer that reaches the panel in both directions. The panel connects back to the computer on TCP ports 8079 and 8081, so a one-way VPN or NAT does not work.
-- Make sure the computer has `sshpass`, `ssh`, `python3`, `curl`, `sha256sum`, `ip`, `git` and `zstd`.
+- Use a Linux computer that can reach TCP port 22 of the panel. The computer opens every connection of a network install. The panel does not need to connect to the computer.
+- Make sure the computer has `bash`, `ssh`, `sshpass`, `python3`, `curl`, `tar`, `gzip`, `sha256sum`, `ip`, `git` and `zstd`. See "Requirements on the host" in the [install and reinstall page](tsx-xx60-linux/install.md).
 
 !!! note
     The installer needs a root shell on the panel over the Crestron SSH service. See "Root over the Crestron sshd" in the [install and reinstall page](tsx-xx60-linux/install.md).
+
+!!! note
+    The one-time patch of the root shell over the serial console (`--uart yes --sshshell FILE`) is different. In that step, the panel downloads files from the computer on TCP port 8079.
 
 ## Steps
 
@@ -23,6 +26,7 @@ This page shows the short path to install tsx-mainline on a TSW-760, TSW-1060 or
     git clone https://github.com/tsx-mainline/tsx-xx60-linux
     cd tsx-xx60-linux
     git checkout <release-tag>
+    git clone https://github.com/tsx-mainline/tsx-linux-common ../tsx-linux-common
     ```
 
 6. Move the two downloaded files into this directory.
