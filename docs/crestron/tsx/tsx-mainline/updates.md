@@ -24,10 +24,23 @@ The service `tsx-autoupdate` checks for updates every day. It installs them insi
 - The default window is 03:00 to 05:00 local time.
 - The panel installs only while the screen is idle.
 - The panel restarts only inside the same window. A kernel update needs a restart.
-- To stop the restart, set `REBOOT=never` in `/etc/tsx/autoupdate.conf`. The status then shows "reboot pending".
+- You can turn off the automatic restart. See "Turn off the automatic restart".
 - After a restart, the service checks the kiosk and the dashboard page. It saves the result.
 
 To see the status, run `tsx-autoupdate status`. To install at once, run `tsx-autoupdate now`. The update entity of the panel in Home Assistant shows the same status. Its Install button runs `tsx-autoupdate now`.
+
+## Turn off the automatic restart
+
+Use one of these methods:
+
+- In Home Assistant, turn off the switch "Automatic restart" of the panel.
+- On the [setup page](tsx-linux-common/setup.md), clear the box "Automatic restart".
+- On the panel, run `tsx-config set UPDATE_AUTO_RESTART off`. Then run `tsx-config apply`.
+- On the panel, set `AUTO_RESTART=off` in `/etc/tsx/autoupdate.conf`.
+
+The first three methods save `UPDATE_AUTO_RESTART` in `panel.conf`. That value wins over `/etc/tsx/autoupdate.conf`.
+
+With the restart turned off, an update that needs a restart shows "Restart required" in Home Assistant. Restart the panel to finish the update. See [Automatic update](tsx-linux-common/autoupdate.md).
 
 ## Kernel flavors
 

@@ -60,7 +60,7 @@ The panel installs updates from 03:00 to 05:00. A kernel update needs a restart.
 
 ## How do I stop the automatic restart?
 
-Set `REBOOT=never` in `/etc/tsx/autoupdate.conf`.
+Turn off the switch "Automatic restart" of the panel in Home Assistant. For the other methods, see [Turn off the automatic restart](updates.md#turn-off-the-automatic-restart).
 
 ## How do I switch to the stable kernel?
 
